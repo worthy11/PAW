@@ -1,0 +1,101 @@
+.absence-form {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.absence-form .form-group {
+  margin-bottom: 15px;
+}
+
+.absence-form .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: bold;
+}
+
+.absence-form .form-group label input[type="radio"],
+.absence-form .form-group label input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.absence-form .form-group input[type="text"],
+.absence-form .form-group input[type="time"] {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 5px;
+  width: 200px;
+  color: #000;
+}
+
+.absence-form .form-group input[type="text"] {
+  display: block;
+}
+
+.absence-form .days-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.absence-form .days-checkboxes label {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  margin-bottom: 0;
+}
+
+.absence-form .time-slot-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.absence-form .time-slot-input button {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  color: #000;
+  font-size: 0.9em;
+}
+
+.absence-form .time-slot-input button:hover {
+  background-color: #f5f5f5;
+}
+
+.absence-form .add-time-slot {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  color: #000;
+  margin-top: 10px;
+}
+
+.absence-form .add-time-slot:hover {
+  background-color: #f5f5f5;
+}
+
+.absence-form .submit-button {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f44336;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.absence-form .submit-button:hover {
+  background-color: #da190b;
+}

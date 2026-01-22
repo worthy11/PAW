@@ -1,0 +1,160 @@
+.calendar-wrapper {
+  margin-top: 20px;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-controls button {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  color: #000;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-controls button:hover {
+  background-color: #f5f5f5;
+}
+
+.week-range {
+  margin-left: 20px;
+  font-weight: bold;
+  color: #555;
+}
+
+.time-selector {
+  margin-bottom: 20px;
+}
+
+.time-selector label {
+  margin-right: 10px;
+  color: #555;
+}
+
+.time-selector select {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.calendar {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-header {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ccc;
+}
+
+.time-cell {
+  padding: 10px;
+  text-align: center;
+  border-right: 1px solid #ccc;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.time-cell.header {
+  font-weight: bold;
+  background-color: #e8e8e8;
+}
+
+.day-cell {
+  padding: 10px;
+  text-align: center;
+  border-right: 1px solid #ccc;
+}
+
+.day-cell:last-child {
+  border-right: none;
+}
+
+.day-cell.header {
+  background-color: #e8e8e8;
+  font-weight: bold;
+}
+
+.day-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.day-date {
+  font-size: 0.85em;
+  color: #666;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  border-bottom: 1px solid #ccc;
+}
+
+.time-row:last-child {
+  border-bottom: none;
+}
+
+.time-slot {
+  min-height: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.time-slot:hover {
+  background-color: #f0f0f0;
+}
+
+.time-slot.available {
+  background-color: #c8e6c9;
+  border: 2px solid #81c784;
+}
+
+.time-slot.absent {
+  background-color: #ffcdd2;
+  border: 2px solid #e57373;
+}
+
+.time-slot.clickable {
+  cursor: pointer;
+}
+
+.time-slot.clickable:hover {
+  background-color: #a5d6a7;
+  border-color: #66bb6a;
+}
+
+.time-slot.reserved {
+  background-color: #b0bec5;
+  border: 2px solid #78909c;
+  cursor: not-allowed;
+}
+
+.time-slot.reserved.clickable {
+  cursor: pointer;
+}
+
+.time-slot.reserved.clickable:hover {
+  background-color: #90a4ae;
+  border-color: #607d8b;
+}
+
+.time-slot.selected {
+  background-color: #81c784;
+  border: 3px solid #4caf50;
+}

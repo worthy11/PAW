@@ -81,7 +81,7 @@ VITE_FIREBASE_APP_ID=1:123456789:web:abc123
    - Realtime Database → Rules → skopiuj z `firebase-rules.json`
 
 8. **Utwórz admina**:
-   - Authentication → Add user → `admin@przychodnia.pl` / `admin123`
+   - Authentication → Add user → `admin@przychodnia.pl` / `your-admin-password`
    - **Skopiuj UID** nowo utworzonego użytkownika (widoczny w tabeli Authentication)
    - Realtime Database → users → dodaj nowy wpis z kluczem = UID:
    ```json
@@ -149,9 +149,9 @@ cp .env.example .env
 
 Edytuj `server/.env`:
 ```env
-MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/consultations
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/consultations
 PORT=5000
-JWT_SECRET=twoj-tajny-klucz
+JWT_SECRET=your-secret-key-here
 ```
 
 #### Build, seed i uruchomienie
@@ -165,8 +165,8 @@ npm run dev     # Development z auto-reload
 ```
 
 Konta testowe:
-- **Admin**: `admin@przychodnia.pl` / `admin123`
-- **Lekarze**: email z danych / `doctor123`
+- **Admin**: `admin@przychodnia.pl` / `your-admin-password`
+- **Lekarze**: email z danych / `your-doctor-password`
 
 W drugim terminalu:
 ```bash
@@ -322,7 +322,7 @@ Użyj Firebase Console do podglądu danych i Authentication do zarządzania uży
 # Login
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@przychodnia.pl","password":"admin123"}'
+  -d '{"email":"admin@przychodnia.pl","password":"your-admin-password"}'
 
 # Request z tokenem
 curl http://localhost:5000/api/doctors \

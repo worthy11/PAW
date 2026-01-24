@@ -6,7 +6,7 @@ import type { Appointment } from "../types/appointment";
 interface CartProps {
   appointments: Appointment[];
   onRemove: (appointmentId: string) => void;
-  onPaymentComplete: () => void;
+  onPaymentComplete: (appointmentIds: string[]) => void;
 }
 
 function Cart({ appointments, onRemove, onPaymentComplete }: CartProps) {
@@ -18,7 +18,7 @@ function Cart({ appointments, onRemove, onPaymentComplete }: CartProps) {
 
   const handlePaymentConfirm = () => {
     setShowPaymentModal(false);
-    onPaymentComplete();
+    onPaymentComplete(appointments.map(a => a.id));
   };
   const formatDate = (dateStr: string) => {
     return dateStr; // Data już w formacie dd.mm.yyyy

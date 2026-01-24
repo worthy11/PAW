@@ -1,0 +1,257 @@
+.admin-panel {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-panel h1 {
+  margin: 0 0 24px 0;
+  color: #333;
+}
+
+.admin-message {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.admin-error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.admin-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-section h2 {
+  margin: 0 0 16px 0;
+  font-size: 1.1em;
+  color: #555;
+}
+
+.persistence-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.persistence-options label {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.persistence-options label:hover {
+  border-color: #667eea;
+}
+
+.persistence-options label.selected {
+  border-color: #667eea;
+  background: #f5f7ff;
+}
+
+.persistence-options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opt-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.opt-desc {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 4px;
+}
+
+.doctor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.doctor-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.doctor-form input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+
+.doctor-form input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.doctor-form button {
+  padding: 12px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.doctor-form button:hover {
+  background: #5a6fd6;
+}
+
+.form-help,
+.section-help {
+  color: #666;
+  font-size: 0.85em;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.users-table th {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.85em;
+  text-transform: uppercase;
+}
+
+.role-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 500;
+}
+
+.role-patient { background: #e3f2fd; color: #1976d2; }
+.role-doctor { background: #e8f5e9; color: #388e3c; }
+.role-admin { background: #fce4ec; color: #c2185b; }
+
+.banned-badge {
+  background: #ffebee;
+  color: #c62828;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8em;
+}
+
+.users-table button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  margin-right: 6px;
+}
+
+.ban-btn { background: #fff3e0; color: #e65100; }
+.unban-btn { background: #e8f5e9; color: #2e7d32; }
+.delete-btn { background: #ffebee; color: #c62828; }
+
+.empty-users {
+  text-align: left;
+  padding: 20px;
+  color: #666;
+}
+
+.empty-users ul {
+  margin: 10px 0 0 20px;
+  padding: 0;
+}
+
+.empty-users li {
+  margin: 4px 0;
+}
+
+.diagnostics-panel {
+  background: #f5f5f5;
+  border: 2px solid #1976d2;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.diagnostics-panel h3 {
+  margin-top: 0;
+  color: #1976d2;
+}
+
+.diagnostics-info {
+  background: white;
+  padding: 15px;
+  border-radius: 4px;
+  margin: 15px 0;
+}
+
+.diagnostics-info p {
+  margin: 8px 0;
+}
+
+.role-ok {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.role-error {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.error-text {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.fix-section {
+  margin-top: 15px;
+  padding: 15px;
+  background: #fff3e0;
+  border-left: 4px solid #f57c00;
+  border-radius: 4px;
+}
+
+.fix-button {
+  background: #f57c00;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.fix-button:hover {
+  background: #e65100;
+}

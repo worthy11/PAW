@@ -1,0 +1,145 @@
+.guest-view {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.guest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.guest-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guest-header h1 {
+  color: white;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.guest-header .change-backend-btn {
+  padding: 0.4rem 0.8rem;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.guest-header .change-backend-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.guest-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.guest-actions button {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-btn {
+  background: white;
+  color: #667eea;
+  border: none;
+}
+
+.login-btn:hover {
+  background: #f0f0f0;
+}
+
+.register-btn {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.register-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.guest-content {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.guest-info {
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.guest-info h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.guest-info ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #666;
+}
+
+.guest-info li {
+  margin-bottom: 0.5rem;
+}
+
+.doctors-preview h2 {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.doctor-card {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.doctor-card .specialization {
+  color: #667eea;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.doctor-card .contact {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.doctor-card .hint {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eee;
+  color: #999;
+  font-size: 0.85rem;
+  font-style: italic;
+}

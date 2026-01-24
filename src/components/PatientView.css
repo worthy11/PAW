@@ -2,6 +2,15 @@
   padding: 20px;
 }
 
+.patient-view .loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  font-size: 1.2em;
+  color: #666;
+}
+
 .patient-view h1 {
   margin-bottom: 30px;
   color: #333;
@@ -82,4 +91,117 @@
   margin: 5px 0;
   color: #666;
   font-size: 0.9em;
+}
+
+/* My Appointments Section */
+.my-appointments {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid #eee;
+}
+
+.my-appointments h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.appointment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.appointment-card:hover {
+  background: #f5f5f5;
+}
+
+.appointment-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.1em;
+  color: #333;
+}
+
+.appointment-info .appointment-specialty {
+  color: #667eea;
+  font-size: 0.9em;
+  margin-bottom: 8px;
+}
+
+.appointment-info p {
+  margin: 2px 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.appointment-status {
+  text-align: right;
+}
+
+.status-completed {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #4caf50;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.status-upcoming {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #2196f3;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.booking-restriction-notice {
+  background: #fff3e0;
+  color: #e65100;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.admin-note {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+}
+
+.admin-doctors-view {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.all-appointments {
+  margin-top: 30px;
+}
+
+.all-appointments h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.status-pending {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #ff9800;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 500;
 }

@@ -48,6 +48,11 @@ function Calendar({
   onSlotClick,
 }: CalendarProps) {
   const isPatientMode = mode === "patient";
+  
+  // Ensure arrays are never undefined
+  const safeAvailability = availability || [];
+  const safeAbsence = absence || [];
+  const safeAppointments = appointments || [];
 
   const today = new Date();
   const weekStart = new Date(today);
@@ -112,7 +117,7 @@ function Calendar({
     const dateStr = formatDate(date);
     const dayOfWeekNum = date.getDay();
 
-    for (const absenceEntry of absence) {
+    for (const absenceEntry of safeAbsence) {
       if (absenceEntry.date === dateStr) {
         if (absenceEntry.timeSlots.some((slot) => isTimeInSlot(time, slot))) {
           return false;
@@ -120,7 +125,7 @@ function Calendar({
       }
     }
 
-    for (const availabilityEntry of availability) {
+    for (const availabilityEntry of safeAvailability) {
       if (availabilityEntry.type === "single") {
         if (availabilityEntry.date === dateStr) {
           if (
@@ -158,7 +163,7 @@ function Calendar({
     const dateStr = formatDate(date);
     const timeMinutes = timeToMinutes(time);
 
-    return appointments.some((apt) => {
+    return safeAppointments.some((apt) => {
       if (apt.date !== dateStr) return false;
       const aptTimeMinutes = timeToMinutes(apt.time);
       const aptEndMinutes = aptTimeMinutes + apt.duration;
@@ -173,7 +178,7 @@ function Calendar({
     const dateStr = formatDate(date);
     const timeMinutes = timeToMinutes(time);
 
-    return appointments.find((apt) => {
+    return safeAppointments.find((apt) => {
       if (apt.date !== dateStr) return false;
       const aptTimeMinutes = timeToMinutes(apt.time);
       const aptEndMinutes = aptTimeMinutes + apt.duration;
@@ -188,7 +193,7 @@ function Calendar({
     const dateStr = formatDate(date);
     const dayOfWeekNum = date.getDay();
 
-    for (const availabilityEntry of availability) {
+    for (const availabilityEntry of safeAvailability) {
       if (availabilityEntry.type === "single") {
         if (availabilityEntry.date === dateStr) {
           if (
@@ -224,7 +229,7 @@ function Calendar({
   const getAbsenceAtSlot = (date: Date, time: string): Absence | undefined => {
     const dateStr = formatDate(date);
 
-    for (const absenceEntry of absence) {
+    for (const absenceEntry of safeAbsence) {
       if (absenceEntry.date === dateStr) {
         if (absenceEntry.timeSlots.some((slot) => isTimeInSlot(time, slot))) {
           return absenceEntry;

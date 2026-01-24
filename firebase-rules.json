@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "doctors": {
+      ".read": true,
+      ".write": false,
+      "$doctorId": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'admin' || (root.child('users').child(auth.uid).child('role').val() == 'doctor' && root.child('users').child(auth.uid).child('doctorId').val() + '' == $doctorId))"
+      }
+    },
+    "appointments": {
+      ".read": "auth != null",
+      ".write": false,
+      "$appointmentId": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'patient' || root.child('users').child(auth.uid).child('role').val() == 'admin' || root.child('users').child(auth.uid).child('role').val() == 'doctor')",
+        ".validate": "newData.hasChildren(['doctorId', 'date', 'time', 'duration'])"
+      }
+    },
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+      "$uid": {
+        ".read": "auth != null && ($uid == auth.uid || root.child('users').child(auth.uid).child('role').val() == 'admin')",
+        ".write": "auth != null && ($uid == auth.uid || root.child('users').child(auth.uid).child('role').val() == 'admin' || !data.exists())",
+        "banned": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+        }
+      }
+    },
+    "ratings": {
+      ".read": true,
+      ".write": false,
+      "$ratingId": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('banned').val() != true",
+        ".validate": "newData.hasChildren(['doctorId', 'patientId', 'rating', 'createdAt'])",
+        "patientId": {
+          ".validate": "newData.val() == auth.uid || !newData.exists()"
+        },
+        "rating": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+        },
+        "response": {
+          ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'doctor' || root.child('users').child(auth.uid).child('role').val() == 'admin')"
+        },
+        "deleted": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+        }
+      }
+    },
+    "settings": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'admin'"
+    }
+  }
+}

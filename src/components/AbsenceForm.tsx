@@ -8,7 +8,23 @@ interface AbsenceFormProps {
 }
 
 function AbsenceForm({ onSubmit, initialData }: AbsenceFormProps) {
-  const [singleDate, setSingleDate] = useState(initialData?.date || "");
+  // Convert yyyy-mm-dd to dd.mm.yyyy
+  const formatDateForStorage = (isoDate: string): string => {
+    if (!isoDate) return "";
+    const [year, month, day] = isoDate.split("-");
+    return `${day}.${month}.${year}`;
+  };
+
+  // Convert dd.mm.yyyy to yyyy-mm-dd
+  const formatDateForInput = (displayDate: string): string => {
+    if (!displayDate) return "";
+    const [day, month, year] = displayDate.split(".");
+    return `${year}-${month}-${day}`;
+  };
+
+  const [singleDate, setSingleDate] = useState(
+    formatDateForInput(initialData?.date || "")
+  );
   const [singleTimeSlots, setSingleTimeSlots] = useState<TimeSlot[]>(
     initialData?.timeSlots || [{ from: "08:00", to: "12:00" }]
   );
@@ -36,7 +52,7 @@ function AbsenceForm({ onSubmit, initialData }: AbsenceFormProps) {
     const newEntry: SingleAbsence = {
       id: initialData?.id || Date.now().toString(),
       type: "single",
-      date: singleDate,
+      date: formatDateForStorage(singleDate),
       timeSlots: singleTimeSlots,
     };
 
@@ -51,12 +67,11 @@ function AbsenceForm({ onSubmit, initialData }: AbsenceFormProps) {
     <form onSubmit={handleSubmit} className="absence-form">
       <div className="form-group">
         <label>
-          Data (dd.mm.yyyy):
+          Data:
           <input
-            type="text"
+            type="date"
             value={singleDate}
             onChange={(e) => setSingleDate(e.target.value)}
-            placeholder="01.02.2025"
             required
           />
         </label>

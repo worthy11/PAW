@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./AvailabilityForm.css";
 import type {
   Availability,
@@ -22,7 +22,7 @@ const dayNames = [
   "Sobota",
 ];
 
-function AvailabilityForm({ onSubmit }: AvailabilityFormProps) {
+function AvailabilityForm({ onSubmit, initialData }: AvailabilityFormProps) {
   const [formType, setFormType] = useState<AvailabilityType>("single");
   const [singleDate, setSingleDate] = useState("");
   const [singleTimeSlots, setSingleTimeSlots] = useState<TimeSlot[]>([
@@ -34,6 +34,35 @@ function AvailabilityForm({ onSubmit }: AvailabilityFormProps) {
   const [recurringTimeSlots, setRecurringTimeSlots] = useState<TimeSlot[]>([
     { from: "08:00", to: "12:00" },
   ]);
+
+  // Convert yyyy-mm-dd to dd.mm.yyyy
+  const formatDateForStorage = (isoDate: string): string => {
+    if (!isoDate) return "";
+    const [year, month, day] = isoDate.split("-");
+    return `${day}.${month}.${year}`;
+  };
+
+  // Convert dd.mm.yyyy to yyyy-mm-dd
+  const formatDateForInput = (displayDate: string): string => {
+    if (!displayDate) return "";
+    const [day, month, year] = displayDate.split(".");
+    return `${year}-${month}-${day}`;
+  };
+
+  useEffect(() => {
+    if (initialData) {
+      setFormType(initialData.type);
+      if (initialData.type === "single") {
+        setSingleDate(formatDateForInput(initialData.date));
+        setSingleTimeSlots(initialData.timeSlots);
+      } else {
+        setRecurringDateFrom(formatDateForInput(initialData.dateFrom));
+        setRecurringDateTo(formatDateForInput(initialData.dateTo));
+        setRecurringDays(initialData.daysOfWeek);
+        setRecurringTimeSlots(initialData.timeSlots);
+      }
+    }
+  }, [initialData]);
 
   const handleDayToggle = (day: DayOfWeek) => {
     setRecurringDays((prev) =>
@@ -84,14 +113,14 @@ function AvailabilityForm({ onSubmit }: AvailabilityFormProps) {
         ? {
             id: initialData?.id || Date.now().toString(),
             type: "single",
-            date: singleDate,
+            date: formatDateForStorage(singleDate),
             timeSlots: singleTimeSlots,
           }
         : {
             id: initialData?.id || Date.now().toString(),
             type: "recurring",
-            dateFrom: recurringDateFrom,
-            dateTo: recurringDateTo,
+            dateFrom: formatDateForStorage(recurringDateFrom),
+            dateTo: formatDateForStorage(recurringDateTo),
             daysOfWeek: recurringDays,
             timeSlots: recurringTimeSlots,
           };
@@ -136,12 +165,11 @@ function AvailabilityForm({ onSubmit }: AvailabilityFormProps) {
         <>
           <div className="form-group">
             <label>
-              Data (dd.mm.yyyy):
+              Data:
               <input
-                type="text"
+                type="date"
                 value={singleDate}
                 onChange={(e) => setSingleDate(e.target.value)}
-                placeholder="01.02.2025"
                 required
               />
             </label>
@@ -190,22 +218,20 @@ function AvailabilityForm({ onSubmit }: AvailabilityFormProps) {
         <>
           <div className="form-group">
             <label>
-              Od (dd.mm.yyyy):
+              Od:
               <input
-                type="text"
+                type="date"
                 value={recurringDateFrom}
                 onChange={(e) => setRecurringDateFrom(e.target.value)}
-                placeholder="01.02.2025"
                 required
               />
             </label>
             <label>
-              Do (dd.mm.yyyy):
+              Do:
               <input
-                type="text"
+                type="date"
                 value={recurringDateTo}
                 onChange={(e) => setRecurringDateTo(e.target.value)}
-                placeholder="12.03.2025"
                 required
               />
             </label>

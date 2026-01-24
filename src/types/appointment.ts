@@ -20,4 +20,7 @@ export interface Appointment {
   patientAge: number;
   notes: string;
   documents: string[]; // Nazwy plików (File[] nie jest serializowalne do JSON)
+  patientId?: string; // ID użytkownika (Firebase/Express)
+  paid?: boolean; // Czy opłacona
+  completed?: boolean; // Czy wizyta się odbyła
 }

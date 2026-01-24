@@ -32,3 +32,6 @@ export interface SingleAbsence {
 
 export type Availability = SingleAvailability | RecurringAvailability;
 export type Absence = SingleAbsence;
+
+// Re-export Doctor from doctor.ts for convenience
+export type { Doctor } from "./doctor";

@@ -17,7 +17,7 @@ interface Rating {
 
 interface Props {
   doctorId: number;
-  canRate?: boolean; // Whether the current user can add a rating
+  canRate?: boolean;
 }
 
 function Ratings({ doctorId, canRate = false }: Props) {
@@ -58,7 +58,6 @@ function Ratings({ doctorId, canRate = false }: Props) {
         : await ratingService.getRatingsByDoctor(doctorId);
       setRatings(data);
       
-      // Check if current user has already rated this doctor
       if (user) {
         const userRating = data.find((r: Rating) => {
           const patientId = typeof r.patientId === 'string' ? r.patientId : null;
@@ -67,7 +66,6 @@ function Ratings({ doctorId, canRate = false }: Props) {
         setHasAlreadyRated(!!userRating);
       }
     } catch {
-      // ignore
     }
   };
 
@@ -110,7 +108,6 @@ function Ratings({ doctorId, canRate = false }: Props) {
       setResponseForm(null);
       loadRatings();
     } catch {
-      // ignore
     }
   };
 
@@ -125,7 +122,6 @@ function Ratings({ doctorId, canRate = false }: Props) {
       }
       loadRatings();
     } catch {
-      // ignore
     }
   };
 
@@ -133,7 +129,6 @@ function Ratings({ doctorId, canRate = false }: Props) {
     ? (ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length).toFixed(1)
     : null;
 
-  // Can add rating if: is patient (not admin), has had a paid visit, hasn't rated yet, and is not banned
   const canAddRating = hasRole('patient') && !hasRole('admin') && canRate && !hasAlreadyRated && !user?.banned;
 
   return (

@@ -54,7 +54,6 @@ export async function fixAdminRole() {
   const uid = auth.currentUser.uid;
   const userRef = ref(database, `users/${uid}`);
 
-  // Create or update user with admin role
   const userData = {
     id: uid,
     email: email,

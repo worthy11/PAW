@@ -12,35 +12,34 @@ export function useWebSocket(onMessage: MessageHandler) {
     if (wsRef.current?.readyState === WebSocket.OPEN) return;
 
     const ws = new WebSocket(WS_URL);
-    
+
     ws.onopen = () => {
       console.log('WebSocket connected');
     };
-    
+
     ws.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data);
         onMessage(message);
       } catch {
-        // ignore invalid messages
       }
     };
-    
+
     ws.onclose = () => {
       wsRef.current = null;
       reconnectTimeout.current = window.setTimeout(connect, 3000);
     };
-    
+
     ws.onerror = () => {
       ws.close();
     };
-    
+
     wsRef.current = ws;
   }, [onMessage]);
 
   useEffect(() => {
     connect();
-    
+
     return () => {
       clearTimeout(reconnectTimeout.current);
       wsRef.current?.close();

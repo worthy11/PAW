@@ -25,7 +25,6 @@ export async function getAllUsers(): Promise<User[]> {
     return users;
   } catch (error) {
     console.error('Error loading users:', error);
-    // If permission denied, it might be a Firebase rules issue
     throw error;
   }
 }
@@ -68,8 +67,7 @@ interface DoctorRegistrationData {
 
 export async function registerDoctor(data: DoctorRegistrationData) {
   const db = requireFirebase();
-  
-  // Use a secondary Firebase app to create user without logging out current admin
+
   const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -79,17 +77,14 @@ export async function registerDoctor(data: DoctorRegistrationData) {
     messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
   };
-  
-  // Create secondary app for user creation
+
   const secondaryApp = initializeApp(firebaseConfig, 'secondary-' + Date.now());
   const secondaryAuth = getAuth(secondaryApp);
-  
+
   try {
-    // Create user in Firebase Auth using secondary app (won't affect main auth state)
     const userCredential = await createUserWithEmailAndPassword(secondaryAuth, data.email, data.password);
     const uid = userCredential.user.uid;
-    
-    // Find the next available doctor ID
+
     const doctorsSnapshot = await get(ref(db, 'doctors'));
     let maxId = 0;
     if (doctorsSnapshot.exists()) {
@@ -99,8 +94,7 @@ export async function registerDoctor(data: DoctorRegistrationData) {
       });
     }
     const newDoctorId = maxId + 1;
-    
-    // Create user record in database
+
     const userData = {
       id: uid,
       email: data.email,
@@ -112,8 +106,7 @@ export async function registerDoctor(data: DoctorRegistrationData) {
       createdAt: new Date().toISOString()
     };
     await set(ref(db, `users/${uid}`), userData);
-    
-    // Create doctor record in doctors collection
+
     const doctorData = {
       id: newDoctorId,
       imie: data.imie,
@@ -125,10 +118,9 @@ export async function registerDoctor(data: DoctorRegistrationData) {
       absence: []
     };
     await set(ref(db, `doctors/${newDoctorId}`), doctorData);
-    
+
     return { user: userData, doctor: doctorData };
   } finally {
-    // Clean up secondary app
     await deleteApp(secondaryApp);
   }
 }

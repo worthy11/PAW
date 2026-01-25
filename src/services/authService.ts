@@ -47,9 +47,9 @@ function clearTokens() {
 
 async function refreshAccessToken(): Promise<boolean> {
   if (!refreshToken) return false;
-  
+
   if (refreshPromise) return refreshPromise;
-  
+
   refreshPromise = (async () => {
     try {
       const res = await fetch(`${BASE_URL}/auth/refresh`, {
@@ -57,12 +57,12 @@ async function refreshAccessToken(): Promise<boolean> {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken })
       });
-      
+
       if (!res.ok) {
         clearTokens();
         return false;
       }
-      
+
       const data = await res.json();
       saveTokens(data.accessToken, data.refreshToken);
       return true;
@@ -73,7 +73,7 @@ async function refreshAccessToken(): Promise<boolean> {
       refreshPromise = null;
     }
   })();
-  
+
   return refreshPromise;
 }
 
@@ -83,16 +83,16 @@ export async function api<T>(endpoint: string, options: RequestInit = {}): Promi
       'Content-Type': 'application/json',
       ...options.headers as Record<string, string>
     };
-    
+
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    
+
     return fetch(`${BASE_URL}${endpoint}`, { ...options, headers });
   };
-  
+
   let res = await makeRequest(accessToken);
-  
+
   if (res.status === 401) {
     const data = await res.json().catch(() => ({}));
     if (data.code === 'TOKEN_EXPIRED' && refreshToken) {
@@ -102,12 +102,12 @@ export async function api<T>(endpoint: string, options: RequestInit = {}): Promi
       }
     }
   }
-  
+
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
     throw new Error(err.message);
   }
-  
+
   return res.json();
 }
 
@@ -117,12 +117,12 @@ export async function login(credentials: LoginCredentials): Promise<AuthResponse
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(credentials)
   });
-  
+
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err.message || 'Login failed');
   }
-  
+
   const data: AuthResponse = await res.json();
   saveTokens(data.accessToken, data.refreshToken, data.persistence);
   return data;
@@ -134,12 +134,12 @@ export async function register(data: RegisterData): Promise<AuthResponse> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   });
-  
+
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err.message || 'Registration failed');
   }
-  
+
   const response: AuthResponse = await res.json();
   saveTokens(response.accessToken, response.refreshToken);
   return response;
@@ -149,7 +149,6 @@ export async function logout(): Promise<void> {
   try {
     await api('/auth/logout', { method: 'POST' });
   } catch {
-    // ignore
   }
   clearTokens();
 }

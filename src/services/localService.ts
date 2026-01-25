@@ -20,7 +20,6 @@ const load = (): ConsultationsData => {
     try {
       return JSON.parse(stored);
     } catch {
-      // corrupted data, reset
     }
   }
   return consultationsData as ConsultationsData;
@@ -36,7 +35,7 @@ init();
 
 export const getDoctors = (): Doctor[] => load().doctors;
 
-export const getDoctorById = (id: number): Doctor | undefined => 
+export const getDoctorById = (id: number): Doctor | undefined =>
   getDoctors().find((d) => d.id === id);
 
 export const addAvailability = (doctorId: number, availability: Availability): void => {

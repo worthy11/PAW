@@ -8,14 +8,12 @@ interface AbsenceFormProps {
 }
 
 function AbsenceForm({ onSubmit, initialData }: AbsenceFormProps) {
-  // Convert yyyy-mm-dd to dd.mm.yyyy
   const formatDateForStorage = (isoDate: string): string => {
     if (!isoDate) return "";
     const [year, month, day] = isoDate.split("-");
     return `${day}.${month}.${year}`;
   };
 
-  // Convert dd.mm.yyyy to yyyy-mm-dd
   const formatDateForInput = (displayDate: string): string => {
     if (!displayDate) return "";
     const [day, month, year] = displayDate.split(".");
@@ -58,7 +56,6 @@ function AbsenceForm({ onSubmit, initialData }: AbsenceFormProps) {
 
     onSubmit(newEntry);
 
-    // Reset form
     setSingleDate("");
     setSingleTimeSlots([{ from: "08:00", to: "12:00" }]);
   };

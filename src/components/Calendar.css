@@ -11,22 +11,24 @@
 
 .calendar-controls button {
   padding: 8px 16px;
-  border: 1px solid #ccc;
+  border: 1px solid rgba(150, 200, 220, 0.2);
   border-radius: 4px;
-  background-color: #fff;
+  background-color: #dfecf1;
   cursor: pointer;
-  color: #000;
+  color: #333;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-family: 'Google Sans', sans-serif;
 }
 
 .calendar-controls button:hover {
-  background-color: #f5f5f5;
+  background-color: rgba(150, 200, 220, 0.2);
 }
 
 .week-range {
   margin-left: 20px;
   font-weight: bold;
-  color: #555;
+  color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .time-selector {
@@ -35,20 +37,22 @@
 
 .time-selector label {
   margin-right: 10px;
-  color: #555;
+  color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .time-selector select {
   padding: 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid rgba(150, 200, 220, 0.2);
   border-radius: 4px;
-  background-color: #fff;
-  color: #000;
+  background-color: #dfecf1;
+  color: #333;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-family: 'Google Sans', sans-serif;
 }
 
 .calendar {
-  border: 1px solid #ccc;
+  border: 1px solid rgba(150, 200, 220, 0.2);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -57,27 +61,28 @@
 .calendar-header {
   display: grid;
   grid-template-columns: 80px repeat(7, 1fr);
-  background-color: #f5f5f5;
-  border-bottom: 2px solid #ccc;
+  background-color: rgba(150, 200, 220, 0.2);
+  border-bottom: 2px solid rgba(150, 200, 220, 0.2);
 }
 
 .time-cell {
   padding: 10px;
   text-align: center;
-  border-right: 1px solid #ccc;
+  border-right: 1px solid rgba(150, 200, 220, 0.2);
   font-size: 0.9em;
-  color: #555;
+  color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .time-cell.header {
   font-weight: bold;
-  background-color: #e8e8e8;
+  background-color: rgba(150, 200, 220, 0.2);
 }
 
 .day-cell {
   padding: 10px;
   text-align: center;
-  border-right: 1px solid #ccc;
+  border-right: 1px solid rgba(150, 200, 220, 0.2);
 }
 
 .day-cell:last-child {
@@ -85,7 +90,7 @@
 }
 
 .day-cell.header {
-  background-color: #e8e8e8;
+  background-color: rgba(150, 200, 220, 0.2);
   font-weight: bold;
 }
 
@@ -93,17 +98,19 @@
   font-weight: bold;
   margin-bottom: 5px;
   color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .day-date {
   font-size: 0.85em;
   color: #666;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .time-row {
   display: grid;
   grid-template-columns: 80px repeat(7, 1fr);
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid rgba(150, 200, 220, 0.2);
 }
 
 .time-row:last-child {
@@ -114,34 +121,53 @@
   min-height: 40px;
   cursor: pointer;
   transition: background-color 0.2s;
+  background-color: #dfecf1;
 }
 
 .time-slot:hover {
-  background-color: #f0f0f0;
+  background-color: rgba(150, 200, 220, 0.2);
 }
 
 .time-slot.available {
-  background-color: #c8e6c9;
-  border: 2px solid #81c784;
+  background-color: rgba(76, 175, 80, 0.3);
+  border: 2px solid rgba(76, 175, 80, 0.6);
+}
+
+.time-slot.past {
+  cursor: not-allowed !important;
+}
+
+.time-slot.available.past {
+  cursor: not-allowed !important;
+  opacity: 0.6;
 }
 
 .time-slot.absent {
-  background-color: #ffcdd2;
-  border: 2px solid #e57373;
+  background-color: rgba(244, 67, 54, 0.3);
+  border: 2px solid rgba(244, 67, 54, 0.6);
 }
 
 .time-slot.clickable {
   cursor: pointer;
 }
 
+.time-slot.clickable.past {
+  cursor: not-allowed !important;
+}
+
 .time-slot.clickable:hover {
-  background-color: #a5d6a7;
-  border-color: #66bb6a;
+  background-color: rgba(76, 175, 80, 0.4);
+  border-color: rgba(76, 175, 80, 0.8);
+}
+
+.time-slot.past:hover {
+  background-color: rgba(76, 175, 80, 0.3);
+  border-color: rgba(76, 175, 80, 0.6);
 }
 
 .time-slot.reserved {
-  background-color: #b0bec5;
-  border: 2px solid #78909c;
+  background-color: rgba(33, 150, 243, 0.3);
+  border: 2px solid rgba(33, 150, 243, 0.6);
   cursor: not-allowed;
 }
 
@@ -150,11 +176,11 @@
 }
 
 .time-slot.reserved.clickable:hover {
-  background-color: #90a4ae;
-  border-color: #607d8b;
+  background-color: rgba(33, 150, 243, 0.4);
+  border-color: rgba(33, 150, 243, 0.8);
 }
 
 .time-slot.selected {
-  background-color: #81c784;
-  border: 3px solid #4caf50;
+  background-color: rgba(76, 175, 80, 0.5);
+  border: 3px solid rgba(76, 175, 80, 0.9);
 }

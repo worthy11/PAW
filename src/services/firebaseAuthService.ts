@@ -86,14 +86,12 @@ export async function login(credentials: LoginCredentials): Promise<User> {
   const isAdmin = credentials.email.toLowerCase() === 'admin@przychodnia.pl';
 
   if (!userData) {
-    // Create new user record
     userData = await createUserData(userCredential.user.uid, {
       email: userCredential.user.email!,
       name: isAdmin ? 'Administrator' : userCredential.user.email!.split('@')[0],
       role: isAdmin ? 'admin' : 'patient'
     });
   } else if (isAdmin && userData.role !== 'admin') {
-    // Fix admin role if it was incorrectly set
     console.log('Fixing admin role...');
     const userRef = ref(db, `users/${userCredential.user.uid}/role`);
     await set(userRef, 'admin');

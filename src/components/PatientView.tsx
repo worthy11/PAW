@@ -33,7 +33,6 @@ function PatientView() {
   const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
   const [loading, setLoading] = useState(true);
   
-  // Admin and banned users cannot book appointments
   const canBookAppointments = hasRole('patient') && !user?.banned;
 
   const loadData = useCallback(async () => {
@@ -59,10 +58,8 @@ function PatientView() {
 
   const backendType = getBackendType();
   
-  // Express: WebSocket for real-time updates
   useWebSocket(backendType === 'express' ? handleWsMessage : () => {});
   
-  // Firebase: Real-time listener for doctor schedule changes
   useFirebaseDoctorsRealtime(loadData, backendType === 'firebase');
 
   useEffect(() => {
@@ -85,6 +82,14 @@ function PatientView() {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
     return `${hours.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}`;
+  };
+
+  const isSlotInPast = (date: Date, time: string): boolean => {
+    const now = new Date();
+    const slotDate = new Date(date);
+    const [hours, minutes] = time.split(":").map(Number);
+    slotDate.setHours(hours, minutes, 0, 0);
+    return slotDate < now;
   };
 
   const isSlotReserved = (date: Date, time: string): boolean => {
@@ -161,14 +166,13 @@ function PatientView() {
 
   const handleSlotClick = (date: Date, time: string, appointment?: Appointment) => {
     if (appointment) {
-      // Only allow viewing/canceling own appointments for patients
       if (canBookAppointments || hasRole('admin')) {
         setSelectedAppointment(appointment);
       }
     } else if (canBookAppointments) {
-      // Only patients (not banned, not admin) can book
       const available = isAvailable(date, time);
-      if (available === true && !isSlotReserved(date, time)) {
+      const isPast = isSlotInPast(date, time);
+      if (available === true && !isSlotReserved(date, time) && !isPast) {
         setSelectedSlot({ date, time });
         setSelectedDuration(30);
         setConflictError("");
@@ -227,7 +231,6 @@ function PatientView() {
   };
 
   const handlePaymentComplete = async (appointmentIds: string[]) => {
-    // Mark all appointments as paid
     for (const id of appointmentIds) {
       await updateAppointment(id, { paid: true });
     }
@@ -240,8 +243,6 @@ function PatientView() {
 
   if (selectedDoctor) {
     const doctorAppointments = appointments.filter(apt => apt.doctorId === selectedDoctor.id);
-    // Patient can rate after a paid appointment (means they had the visit)
-    // Admin cannot rate
     const myPaidAppointmentsForDoctor = appointments.filter(
       apt => apt.doctorId === selectedDoctor.id && apt.paid
     );
@@ -302,7 +303,6 @@ function PatientView() {
           />
         )}
 
-        {/* Always show ratings section - patients with paid visits can add ratings, admin can delete */}
         <Ratings 
           doctorId={selectedDoctor.id} 
           canRate={canRateDoctor}
@@ -311,11 +311,9 @@ function PatientView() {
     );
   }
 
-  // Filter appointments: unpaid for cart, paid for "my appointments"
   const unpaidAppointments = appointments.filter(a => !a.paid);
   const myPaidAppointments = appointments.filter(a => a.paid);
   
-  // Admin view - see all appointments
   if (hasRole('admin')) {
     return (
       <div className="patient-view">

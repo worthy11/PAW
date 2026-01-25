@@ -100,7 +100,6 @@ function AdminPanel() {
       console.error('Error loading admin data:', err);
       if (err?.code === 'PERMISSION_DENIED' || err?.message?.includes('permission')) {
         setError('Brak uprawnień do odczytu użytkowników. Sprawdź reguły Firebase i upewnij się, że Twój użytkownik ma rolę "admin" w bazie danych.');
-        // Auto-run diagnostics on permission error
         if (adminService?.type === 'firebase') {
           setTimeout(() => runDiagnostics(), 500);
         }

@@ -3,23 +3,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, rgba(192, 210, 235) 0%, rgba(208, 215, 233) 50%, rgba(192, 220, 225) 100%);
   padding: 20px;
 }
 
 .auth-card {
-  background: white;
+  background: #dfecf1;
   border-radius: 12px;
   padding: 40px;
   width: 100%;
   max-width: 400px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-card h2 {
   margin: 0 0 24px 0;
   text-align: center;
   color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-card .form-group {
@@ -30,23 +32,27 @@
   display: block;
   margin-bottom: 6px;
   font-weight: 500;
-  color: #555;
+  color: #333;
   font-size: 0.9em;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-card input {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(150, 200, 220, 0.2);
   border-radius: 8px;
   font-size: 1em;
   transition: border-color 0.2s;
   box-sizing: border-box;
+  font-family: 'Google Sans', sans-serif;
+  background-color: white;
+  color: #333;
 }
 
 .auth-card input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #333;
 }
 
 .auth-error {
@@ -61,14 +67,15 @@
 .auth-btn {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: #333;
+  color: #dfecf1;
   border: none;
   border-radius: 8px;
   font-size: 1em;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-btn:hover:not(:disabled) {
@@ -85,15 +92,17 @@
   margin-top: 20px;
   color: #666;
   font-size: 0.9em;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-switch button {
   background: none;
   border: none;
-  color: #667eea;
+  color: #333;
   cursor: pointer;
   font-weight: 600;
   font-size: inherit;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-switch button:hover {

@@ -21,7 +21,7 @@ function Cart({ appointments, onRemove, onPaymentComplete }: CartProps) {
     onPaymentComplete(appointments.map(a => a.id));
   };
   const formatDate = (dateStr: string) => {
-    return dateStr; // Data już w formacie dd.mm.yyyy
+    return dateStr;
   };
 
   const formatTime = (time: string, duration: number) => {
@@ -46,8 +46,7 @@ function Cart({ appointments, onRemove, onPaymentComplete }: CartProps) {
   };
 
   const calculateTotal = () => {
-    // Symulacja ceny - można później dodać do typu konsultacji
-    return appointments.length * 150; // 150 PLN za konsultację
+    return appointments.length * 150;
   };
 
   if (appointments.length === 0) {

@@ -49,7 +49,6 @@ function Calendar({
 }: CalendarProps) {
   const isPatientMode = mode === "patient";
   
-  // Ensure arrays are never undefined
   const safeAvailability = availability || [];
   const safeAbsence = absence || [];
   const safeAppointments = appointments || [];
@@ -104,6 +103,14 @@ function Calendar({
   const timeToMinutes = (time: string): number => {
     const [hours, minutes] = time.split(":").map(Number);
     return hours * 60 + minutes;
+  };
+
+  const isSlotInPast = (date: Date, time: string): boolean => {
+    const now = new Date();
+    const slotDate = new Date(date);
+    const [hours, minutes] = time.split(":").map(Number);
+    slotDate.setHours(hours, minutes, 0, 0);
+    return slotDate < now;
   };
 
   const isTimeInSlot = (time: string, slot: TimeSlot): boolean => {
@@ -247,16 +254,14 @@ function Calendar({
     const absence = getAbsenceAtSlot(date, time);
 
     if (appointment) {
-      // Slot jest zarezerwowany - przekaż appointment do callback
       onSlotClick(date, time, appointment, availability, absence);
     } else if (isPatientMode) {
-      // Slot jest wolny - sprawdź dostępność
       const available = isAvailable(date, time);
-      if (available === true && !isSlotReserved(date, time)) {
+      const isPast = isSlotInPast(date, time);
+      if (available === true && !isSlotReserved(date, time) && !isPast) {
         onSlotClick(date, time, undefined, availability, absence);
       }
     } else {
-      // Tryb lekarza - przekaż availability/absence jeśli istnieją
       onSlotClick(date, time, undefined, availability, absence);
     }
   };
@@ -307,21 +312,29 @@ function Calendar({
             {days.map((day, dayIndex) => {
               const availabilityStatus = isAvailable(day, time);
               const isReserved = isSlotReserved(day, time);
+              const isPast = isPatientMode && isSlotInPast(day, time);
+
+              let className = "day-cell time-slot";
+              
+              if (isReserved) {
+                className += " reserved clickable";
+              } else if (availabilityStatus === true) {
+                className += " available";
+                if (isPatientMode && !isPast) {
+                  className += " clickable";
+                }
+              } else if (availabilityStatus === false) {
+                className += " absent";
+              }
+              
+              if (isPast) {
+                className += " past";
+              }
 
               return (
                 <div
                   key={dayIndex}
-                  className={`day-cell time-slot ${
-                    isReserved
-                      ? "reserved clickable"
-                      : availabilityStatus === true
-                      ? isPatientMode
-                        ? "available clickable"
-                        : "available"
-                      : availabilityStatus === false
-                      ? "absent"
-                      : ""
-                  }`}
+                  className={className}
                   onClick={() => handleSlotClick(day, time)}
                 ></div>
               );

@@ -104,22 +104,19 @@ export const getAppointments = async (): Promise<Appointment[]> => {
   requireAuth();
   const snapshot = await get(child(ref(db), "appointments"));
   if (!snapshot.exists()) return [];
-  
+
   const all = toArray<Appointment>(snapshot.val());
   const user = auth?.currentUser;
   const userRef = ref(db, `users/${user?.uid}`);
   const userSnap = await get(userRef);
   const userData = userSnap.val();
-  
-  // Admin sees all appointments
+
   if (userData?.role === 'admin') {
     return all;
   }
-  // Doctor sees appointments for their schedule
   if (userData?.role === 'doctor') {
     return all.filter(apt => apt.doctorId === userData.doctorId);
   }
-  // Patient sees only their own appointments (cart per user)
   return all.filter(apt => apt.patientId === user?.uid);
 };
 

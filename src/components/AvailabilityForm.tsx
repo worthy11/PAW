@@ -35,14 +35,12 @@ function AvailabilityForm({ onSubmit, initialData }: AvailabilityFormProps) {
     { from: "08:00", to: "12:00" },
   ]);
 
-  // Convert yyyy-mm-dd to dd.mm.yyyy
   const formatDateForStorage = (isoDate: string): string => {
     if (!isoDate) return "";
     const [year, month, day] = isoDate.split("-");
     return `${day}.${month}.${year}`;
   };
 
-  // Convert dd.mm.yyyy to yyyy-mm-dd
   const formatDateForInput = (displayDate: string): string => {
     if (!displayDate) return "";
     const [day, month, year] = displayDate.split(".");
@@ -64,7 +62,16 @@ function AvailabilityForm({ onSubmit, initialData }: AvailabilityFormProps) {
     }
   }, [initialData]);
 
-  const handleDayToggle = (day: DayOfWeek) => {
+  const indexToDayOfWeek = (index: number): DayOfWeek => {
+    return (index === 0 ? 6 : index - 1) as DayOfWeek;
+  };
+
+  const dayOfWeekToIndex = (day: DayOfWeek): number => {
+    return day === 6 ? 0 : day + 1;
+  };
+
+  const handleDayToggle = (index: number) => {
+    const day = indexToDayOfWeek(index);
     setRecurringDays((prev) =>
       prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
     );
@@ -127,7 +134,6 @@ function AvailabilityForm({ onSubmit, initialData }: AvailabilityFormProps) {
 
     onSubmit(newEntry);
 
-    // Reset form
     setSingleDate("");
     setSingleTimeSlots([{ from: "08:00", to: "12:00" }]);
     setRecurringDateFrom("");
@@ -240,13 +246,13 @@ function AvailabilityForm({ onSubmit, initialData }: AvailabilityFormProps) {
             <label>Dni tygodnia:</label>
             <div className="days-checkboxes">
               {dayNames.map((name, index) => {
-                const day = index as DayOfWeek;
+                const day = indexToDayOfWeek(index);
                 return (
                   <label key={index}>
                     <input
                       type="checkbox"
                       checked={recurringDays.includes(day)}
-                      onChange={() => handleDayToggle(day)}
+                      onChange={() => handleDayToggle(index)}
                     />
                     {name}
                   </label>

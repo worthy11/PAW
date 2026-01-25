@@ -32,31 +32,27 @@ export async function createRating(doctorId: number, rating: number, comment: st
   const db = requireFirebase();
   const user = auth?.currentUser;
   if (!user) throw new Error('Not authenticated');
-  
+
   const userSnap = await get(ref(db, `users/${user.uid}`));
   const userData = userSnap.val();
-  
-  // Admin cannot rate
+
   if (userData?.role === 'admin') throw new Error('Administrator nie może wystawiać ocen');
-  
-  // Banned users cannot rate
+
   if (userData?.banned) throw new Error('Twoje konto jest zablokowane');
-  
-  // Only patients can rate
+
   if (userData?.role !== 'patient') throw new Error('Tylko pacjenci mogą wystawiać oceny');
-  
-  // Check if user already rated this doctor (only one rating per doctor per patient)
+
   const existing = await get(ref(db, 'ratings'));
   if (existing.exists()) {
     const ratings = toArray<Rating>(existing.val());
-    const alreadyRated = ratings.find(r => 
-      r.doctorId === doctorId && 
+    const alreadyRated = ratings.find(r =>
+      r.doctorId === doctorId &&
       r.patientId === user.uid &&
       !r.deleted
     );
     if (alreadyRated) throw new Error('Już oceniłeś tego lekarza');
   }
-  
+
   const newRating = {
     doctorId,
     patientId: user.uid,
@@ -67,7 +63,7 @@ export async function createRating(doctorId: number, rating: number, comment: st
     deleted: false,
     createdAt: new Date().toISOString()
   };
-  
+
   const newRef = push(ref(db, 'ratings'));
   await set(newRef, { ...newRating, id: newRef.key });
 }
@@ -76,7 +72,7 @@ export async function respondToRating(ratingId: string, response: string) {
   const db = requireFirebase();
   const user = auth?.currentUser;
   if (!user) throw new Error('Not authenticated');
-  
+
   await set(ref(db, `ratings/${ratingId}/response`), response);
 }
 

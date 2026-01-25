@@ -9,7 +9,6 @@ interface PaymentModalProps {
 function PaymentModal({ total, onClose, onConfirm }: PaymentModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Symulacja płatności
     alert(`Płatność w kwocie ${total} PLN została zrealizowana pomyślnie!`);
     onConfirm();
   };

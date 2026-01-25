@@ -1,6 +1,6 @@
 .app {
   min-height: 100vh;
-  background-color: #f5f6f8;
+  background: linear-gradient(135deg, rgba(192, 210, 235) 0%, rgba(208, 215, 233) 50%, rgba(192, 220, 225) 100%);
 }
 
 .loading-screen {
@@ -12,6 +12,7 @@
 .loader {
   font-size: 1.2em;
   color: #666;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .auth-wrapper {
@@ -36,19 +37,19 @@
 
 .guest-btn,
 .guest-mode-btn {
-  background: rgba(255,255,255,0.2) !important;
-  border: 1px solid rgba(255,255,255,0.3) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   color: white !important;
 }
 
 .guest-mode-btn:hover {
-  background: rgba(255,255,255,0.3) !important;
+  background: rgba(255, 255, 255, 0.3) !important;
 }
 
 .backend-change-btn {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.8);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.8em !important;
 }
 
@@ -57,31 +58,32 @@
   align-items: center;
   gap: 10px;
   padding: 12px 20px;
-  background-color: #fff;
-  border-bottom: 1px solid #e0e0e0;
+  background-color: #dfecf1;
+  border-bottom: 1px solid rgba(150, 200, 220, 0.2);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .navigation button {
   padding: 8px 18px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid rgba(150, 200, 220, 0.2);
   border-radius: 6px;
-  background-color: #fff;
+  background-color: #dfecf1;
   cursor: pointer;
   font-size: 0.9em;
-  color: #444;
+  color: #333;
   transition: all 0.15s;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .navigation button:hover {
-  background-color: #f5f5f5;
-  border-color: #ccc;
+  background-color: rgba(150, 200, 220, 0.2);
+  border-color: rgba(150, 200, 220, 0.4);
 }
 
 .navigation button.active {
-  background-color: #667eea;
-  border-color: #667eea;
-  color: white;
+  background-color: #333;
+  border-color: #333;
+  color: #dfecf1;
 }
 
 .nav-spacer {
@@ -90,48 +92,52 @@
 
 .user-info {
   padding: 6px 12px;
-  background: #f0f0f0;
+  background: rgba(150, 200, 220, 0.2);
   border-radius: 20px;
   font-size: 0.85em;
   color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .user-role {
-  color: #888;
+  color: #666;
   font-size: 0.9em;
 }
 
 .backend-indicator {
   padding: 6px 12px;
-  background-color: #e8f5e9;
-  border: 1px solid #4caf50;
+  background-color: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.6);
   border-radius: 6px;
   font-size: 0.8em;
-  color: #2e7d32;
+  color: #333;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .change-backend-btn {
-  background: #f5f5f5 !important;
-  color: #666 !important;
-  border-color: #ddd !important;
+  background: rgba(150, 200, 220, 0.2) !important;
+  color: #333 !important;
+  border-color: rgba(150, 200, 220, 0.4) !important;
   font-size: 0.85em !important;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .logout-btn {
-  background: #f5f5f5 !important;
-  color: #666 !important;
-  border-color: #ddd !important;
+  background: rgba(150, 200, 220, 0.2) !important;
+  color: #333 !important;
+  border-color: rgba(150, 200, 220, 0.4) !important;
+  font-family: 'Google Sans', sans-serif;
 }
 
 .logout-btn:hover,
 .change-backend-btn:hover {
-  background: #eee !important;
-  color: #333 !important;
+  background: rgba(150, 200, 220, 0.3) !important;
+  color: #1a1a1a !important;
 }
 
 .content {
   max-width: 1400px;
   margin: 0 auto;
-  background-color: #fff;
+  background-color: #dfecf1;
   min-height: calc(100vh - 60px);
 }

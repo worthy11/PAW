@@ -59,7 +59,6 @@ function DoctorView() {
     }
   }, [hasRole, user?.doctorId]);
 
-  // Firebase: Real-time listener for appointments (when patients book)
   const backendType = getBackendType();
   useFirebaseRealtime('appointments', loadData, backendType === 'firebase');
 
